@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import OneBlog from "./OneBlog";
 const AllBlogs = () => {
   const [blogs, setBlogs] = useState([]);
   useEffect(() => {
@@ -7,8 +8,10 @@ const AllBlogs = () => {
       .then((data) => setBlogs(data));
   }, []);
   return (
-    <div>
-      <h1>total blogs : {blogs.length} </h1>
+    <div className="w-full sm:w-2/3">
+      {blogs.map((element) => (
+        <OneBlog element={element} key={element.id}></OneBlog>
+      ))}
     </div>
   );
 };
