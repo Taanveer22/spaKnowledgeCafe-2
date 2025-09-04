@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import OneBlog from "./OneBlog";
-const AllBlogs = ({ handleAddToBookmark }) => {
+const AllBlogs = ({ handleAddToBookmark, handleMarkAsRead }) => {
   const [blogs, setBlogs] = useState([]);
   useEffect(() => {
     fetch("fakeData.json")
@@ -14,6 +14,7 @@ const AllBlogs = ({ handleAddToBookmark }) => {
           element={element}
           key={element.id}
           handleAddToBookmark={handleAddToBookmark}
+          handleMarkAsRead={handleMarkAsRead}
         ></OneBlog>
       ))}
     </div>

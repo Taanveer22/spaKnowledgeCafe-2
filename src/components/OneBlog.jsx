@@ -1,6 +1,6 @@
 import { FaRegBookmark } from "react-icons/fa";
-const OneBlog = ({ element, handleAddToBookmark }) => {
-  console.log(element);
+const OneBlog = ({ element, handleAddToBookmark, handleMarkAsRead }) => {
+  // console.log(element);
   const {
     cover,
     title,
@@ -23,7 +23,10 @@ const OneBlog = ({ element, handleAddToBookmark }) => {
         </div>
         <div className="text-xl font-medium opacity-60 flex items-center gap-2">
           <p>{reading_time} min read</p>
-          <button onClick={handleAddToBookmark} className="text-red-600">
+          <button
+            onClick={() => handleAddToBookmark(element)}
+            className="text-red-600"
+          >
             <FaRegBookmark />
           </button>
         </div>
@@ -31,6 +34,12 @@ const OneBlog = ({ element, handleAddToBookmark }) => {
       <h1 className="text-4xl font-bold">{title}</h1>
       <p className="text-xl opacity-60">#{hashtags[0]}</p>
       <p className="text-xl opacity-60">#{hashtags[1]}</p>
+      <button
+        onClick={() => handleMarkAsRead(reading_time)}
+        className="bg-purple-500 font-semibold text-xl p-2 rounded-sm"
+      >
+        Mark as read
+      </button>
     </div>
   );
 };
