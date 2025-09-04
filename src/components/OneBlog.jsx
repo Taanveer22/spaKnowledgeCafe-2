@@ -1,4 +1,5 @@
-const OneBlog = ({ element }) => {
+import { FaRegBookmark } from "react-icons/fa";
+const OneBlog = ({ element, handleAddToBookmark }) => {
   console.log(element);
   const {
     cover,
@@ -20,7 +21,12 @@ const OneBlog = ({ element }) => {
             <p className="text-lg opacity-60">{posted_date}</p>
           </div>
         </div>
-        <p className="text-xl font-medium opacity-60">{reading_time} min read </p>
+        <div className="text-xl font-medium opacity-60 flex items-center gap-2">
+          <p>{reading_time} min read</p>
+          <button onClick={handleAddToBookmark} className="text-red-600">
+            <FaRegBookmark />
+          </button>
+        </div>
       </div>
       <h1 className="text-4xl font-bold">{title}</h1>
       <p className="text-xl opacity-60">#{hashtags[0]}</p>
