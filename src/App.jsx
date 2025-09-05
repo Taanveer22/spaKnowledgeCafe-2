@@ -11,10 +11,15 @@ function App() {
     const newBookMarks = [...bookMarks, element];
     setBookMarks(newBookMarks);
   };
-  const handleMarkAsRead = (markedTime) => {
+  const handleMarkAsRead = (markedTime, selectedId) => {
     // console.log("mark as read clicked", markedTime);
     const newReadingTime = readingTime + markedTime;
     setReadingTime(newReadingTime);
+    // console.log("remove bookmark", selectedId);
+    const remainingBookmarks = bookMarks.filter(
+      (item) => item.id !== selectedId
+    );
+    setBookMarks(remainingBookmarks);
   };
   return (
     <>

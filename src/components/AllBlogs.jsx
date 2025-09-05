@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import OneBlog from "./OneBlog";
+
 const AllBlogs = ({ handleAddToBookmark, handleMarkAsRead }) => {
   const [blogs, setBlogs] = useState([]);
   useEffect(() => {

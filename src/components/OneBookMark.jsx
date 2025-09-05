@@ -1,5 +1,5 @@
 const OneBookMark = ({ item }) => {
-  console.log(item);
+  // console.log(item);
   const { title } = item;
   return (
     <div>

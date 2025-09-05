@@ -1,5 +1,3 @@
-import React from "react";
-import BookMarks from "./BookMarks";
 import OneBookMark from "./OneBookMark";
 
 const AllBookMarks = ({ bookMarks, readingTime }) => {
